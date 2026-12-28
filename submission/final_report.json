@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "mode": "agent",
+  "run_dir": "workspace/runs/agent_20261228_191821",
+  "model": "gpt-4o",
+  "skill_read_by_agent": true,
+  "limits": {
+    "repair_rounds": 2,
+    "model_calls_per_round": 30,
+    "seconds": 1500,
+    "layout": {
+      "slides_min": 20,
+      "slides_max": 24,
+      "title_chars": 62,
+      "lead_chars": 120,
+      "bullets_max": 4,
+      "bullets_max_diagram": 2,
+      "bullet_chars": 115,
+      "code_lines": 15,
+      "code_cols": 62,
+      "io_chars": 130,
+      "io_lines": 3,
+      "output_lines": 7,
+      "output_cols": 84,
+      "table_cols": 5,
+      "table_rows": 6,
+      "cell_chars": 62,
+      "node_chars": 62,
+      "nodes_min": 3,
+      "nodes_max": 5,
+      "notes_words_min": 20,
+      "notes_words_max": 60,
+      "font_min_text": 16,
+      "font_min_code": 14,
+      "font_min_label": 12
+    }
+  },
+  "evaluator_model_calls": 0,
+  "model_calls": 30,
+  "tokens": {
+    "input": 315012,
+    "output": 6795
+  },
+  "seconds": 97.2,
+  "rounds": [
+    {
+      "round": 0,
+      "output": "deck_r0.pptx",
+      "slide_count": 0,
+      "errors": [
+        {
+          "check": "file",
+          "where": "outline.json",
+          "message": "הסוכן לא כתב outline"
+        }
+      ],
+      "fixed_since_last": [],
+      "model_calls": 5,
+      "agent_error": null,
+      "pdf_exporter": null
+    },
+    {
+      "round": 1,
+      "output": "deck_r1.pptx",
+      "slide_count": 20,
+      "errors": [],
+      "fixed_since_last": [
+        "file | outline.json | הסוכן לא כתב outline"
+      ],
+      "model_calls": 25,
+      "agent_error": null,
+      "pdf_exporter": "LibreOffice"
+    }
+  ],
+  "remaining_errors": []
+}

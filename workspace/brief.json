@@ -1,0 +1,46 @@
+{
+  "audience": "סטודנטים למדעי המחשב וביולוגיה שמכירים Python ופוגשים את LangChain בפעם הראשונה",
+  "goals": [
+    "להסביר מה עושה כל אחת מארבע רמות ההפשטה",
+    "לקרוא דוגמת קוד קצרה בכל רמה ולדעת מה הקלט ומה הפלט",
+    "לבחור רמה לפי הצורך, ולדעת מה נשאר באחריות המפתח"
+  ],
+  "scenario": {
+    "name": "עוזר ביולוגיה של התא",
+    "description": "עוזר שקורא מאגר אברוני תא מקומי ועונה על תפקיד כל אברון. ברמה הרביעית הוא גם כותב סיכום לימוד קצר לקובץ.",
+    "data": {
+      "MITO": {
+        "name": "Mitochondria",
+        "function": "Energy production (ATP)"
+      },
+      "RIBO": {
+        "name": "Ribosome",
+        "function": "Protein synthesis"
+      }
+    },
+    "names": {
+      "catalog": "CELL_DATA",
+      "tool": "organelle_lookup",
+      "example_code": "MITO"
+    }
+  },
+  "language": "he",
+  "slide_count": {
+    "target": 22,
+    "min": 20,
+    "max": 24
+  },
+  "allowed_sources": [
+    "lab1",
+    "lab2",
+    "lab3",
+    "lab4",
+    "slide-kit",
+    "fleet-skill",
+    "doc-tools",
+    "doc-graph",
+    "doc-agents",
+    "doc-skills",
+    "doc-backends"
+  ]
+}

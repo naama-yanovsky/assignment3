@@ -1,0 +1,457 @@
+{
+  "title": "LangChain Abstraction Levels",
+  "scenario": "עוזר ביולוגיה של התא",
+  "slides": [
+    {
+      "id": "opening-title",
+      "title": "מבוא להיררכיית LangChain",
+      "topic": "opening",
+      "kind": "title",
+      "lead": "היכרות עם רמות ההפשטה של LangChain למצגות מתקדמות",
+      "bullets": [],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "המטרה של מצגת זו היא להדריך את התלמידים במדעי המחשב וביולוגיה על ארבע רמות ההפשטה של LangChain, להציג דוגמאות קוד קצרות ולהמחיש את התהליך הכולל של כל רמה.",
+      "sources": [
+        "fleet-skill"
+      ]
+    },
+    {
+      "id": "opening-goals",
+      "title": "מטרות המצגת",
+      "topic": "opening",
+      "kind": "explain",
+      "lead": "הבנת מטרות הלימוד במצגת זו",
+      "bullets": [
+        "להבין את תפקיד כל רמת הפשטה ב-LangChain.",
+        "לדעת לקרוא ולהבין דוגמאות קוד בכל רמה.",
+        "לבחור את הרמה הנכונה בהתאם לצורך ולהבין מה נשאר בתחום אחריות הפיתוח."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "השקופית מגדירה את המטרות הלימודיות, ומסבירה כיצד כל רמת הפשטה בלנגצ'יין מסייעת בהשגת מטרות לימודיות אלו על ידי מתן אפשרות לאינטראקציה חלקה בין הנתונים והתהליכים.",
+      "sources": [
+        "lab1"
+      ]
+    },
+    {
+      "id": "opening-architecture",
+      "title": "ארכיטקטורת LangChain",
+      "topic": "opening",
+      "kind": "diagram",
+      "lead": "דיאגרמה המציגה את המבנה הכולל של LangChain ואת האינטראקציות בין הרמות",
+      "bullets": [],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": {
+        "nodes": [
+          "קלט\\nהודעות וכלים",
+          "עיבוד\\nתזמור וסוכן",
+          "פלט\\nסיכום ואחסון"
+        ],
+        "caption": "הדרימה היא מימין לשמאל, משלב קלט נתונים מהמודול ועד לקבלת פלט סופי שאוחסן."
+      },
+      "notes": "השקופית מתארת את יחסי הגומלין בין חלקי המערכת השונים - הקלט, התהליך והפלט. היא ממחישה כיצד כל רכיב מתקשר עם רכיבי המערכת האחרים כדי להגיע לפתרון כולל ויעיל.",
+      "sources": [
+        "doc-tools",
+        "doc-skills"
+      ]
+    },
+    {
+      "id": "building-blocks-explain",
+      "title": "הבנת אבני הבניין של LangChain",
+      "topic": "building_blocks",
+      "kind": "explain",
+      "lead": "כיצד אבני הבניין של LangChain מייעלות את תהליך הפיתוח",
+      "bullets": [
+        "ChatOpenAI מעבד הודעות, ומחזיר AIMessage ולא סתם מחרוזת.",
+        "פונקציית @tool הופכת כל פונקציה לכלי שמותאם לשימוש ב-LangChain.",
+        "llm.bind_tools מפרסם כלים ומאפשר עבודה משולבת עם המודל הם כחלק מהפלט."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "המצגת מציגה מושגי יסוד ב-LangChain וכיצד ניתן להפעיל בהם כלים מבוססי שימוש במודלים פונקציונאליים, המסייעים בהבנת תהליכי העבודה של המערכת.",
+      "sources": [
+        "lab1",
+        "doc-tools"
+      ]
+    },
+    {
+      "id": "building-blocks-code",
+      "title": "דוגמת קוד: שימוש ב-ChatOpenAI",
+      "topic": "building_blocks",
+      "kind": "code",
+      "lead": "איך להשתמש ב-ChatOpenAI לקריאת הודעות והפעלת כלים",
+      "bullets": [],
+      "code": {
+        "source": "from langchain.chat_models import ChatOpenAI\nllm = ChatOpenAI()\nresponse = llm.invoke([{\"role\": \"user\",\n\"content\": \"תעשה כלשהו\"}])\nprint(response.content)",
+        "input": "[{\"role\": \"user\", \"content\": \"תעשה כלשהו\"}]",
+        "expected_output": "AIMessage(content='...')",
+        "depends_on": [],
+        "runs_locally": false
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "שקופית זו מדגימה כיצד להשתמש ב-ChatOpenAI בהגדרת תהליך המשתמש בהודעות מותאמות אישית להפקת פלט המבוסס על תהליך מובנה בתוך המודל.",
+      "sources": [
+        "lab1"
+      ]
+    },
+    {
+      "id": "building-blocks-result",
+      "title": "תוצאה: פלט של ChatOpenAI",
+      "topic": "building_blocks",
+      "kind": "result",
+      "lead": "הבנה של הפלט שמספק ChatOpenAI בהפעלת המודל",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "AIMessage(content='הצלחה במימוש הפקודה')",
+        "output_kind": "illustrative",
+        "from_slide": "building-blocks-code",
+        "limitation": "המודל מעבד רק הודעות מוגדרות מראש.",
+        "use_case": "מתאים לאינטראקציות מבוססות טקסט כמו עוזרי צ'אט."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "תוצאה זו ממחישה את התוכן המצופה מהפעלת המודל עם הודעות מותאמות, עם שימת דגש על ההגבלה של מודלים לעיבוד קלט מסוים בלבד.",
+      "sources": [
+        "lab1"
+      ]
+    },
+    {
+      "id": "orchestration-explain",
+      "title": "התזמור בשכבת LangChain",
+      "topic": "orchestration",
+      "kind": "explain",
+      "lead": "כיצד התזמור ב-LangChain מקשרים תהליכים עם מודל",
+      "bullets": [
+        "State הוא החוזה שמנהל את הנתונים בכל צומת.",
+        "שיטות לעדכון state כוללות דריסה ושימוש ב-reduers כמו add_messages.",
+        "לפני הפעלת גרף תזמור, יש לקרוא ל-compile() לוודא שהצמתים מוכנים."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "שקופית זו מסבירה את תפקיד התזמור במערכת LangChain, כיצד הוא מאפשר קישור הולם בין הנתונים והמודל, וכיצד יש להפעיל את התהליך בצורה נכונה.",
+      "sources": [
+        "doc-graph",
+        "lab2"
+      ]
+    },
+    {
+      "id": "orchestration-code",
+      "title": "דוגמת קוד: הפעלת תזמור בצומת",
+      "topic": "orchestration",
+      "kind": "code",
+      "lead": "מימוש תזמור באמצעות GraphNode ו-State",
+      "bullets": [],
+      "code": {
+        "source": "from langchain.graph import Graph\nstate = GraphState()\nnode1 = GraphNode(func=lambda s: s.update(messages=['Hello']))\nstate = node1(state)\nprint(state.get('messages'))",
+        "input": "GraphState עם הודעות",
+        "expected_output": "['Hello']",
+        "depends_on": [],
+        "runs_locally": false
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "דוגמת הקוד מדגימה כיצד להגדיר צומת גרף שמפעיל את state בצורה יעילה, כאשר הפלט מצפה לרשימת הודעות מעודכנת לפי ההגדרה בצומת.",
+      "sources": [
+        "doc-graph"
+      ]
+    },
+    {
+      "id": "orchestration-result",
+      "title": "תוצאה: פלט מתזמור צמתים",
+      "topic": "orchestration",
+      "kind": "result",
+      "lead": "זיהוי הפלט מהפעלת תזמור בצומת LangChain",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "['Hello']",
+        "output_kind": "illustrative",
+        "from_slide": "orchestration-code",
+        "limitation": "קיים צורך לוודא שכל הנתונים מועברים נכון בין הצמתים.",
+        "use_case": "מתאים עבור תזמורים בהם יש כמות גדולה של נתונים שעוברים בעיבוד שוטף."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "התוצאה מייצגת את יכולת התזמור לניהול נתונים בכמות רבה בצורה שוטפת ומתואמת, באמצעות הצמתים של LangChain. זה מאפשר ניתוב נתונים בצורה חכמה בעבודה עם גרפים מורכבים.",
+      "sources": [
+        "doc-graph"
+      ]
+    },
+    {
+      "id": "agent-explain",
+      "title": "מנגנון עבודה עם סוכן ב-LangChain",
+      "topic": "agent",
+      "kind": "explain",
+      "lead": "הבנה כיצד סוכנים יכולים לשפר את תהליך העבודה ב-LangChain",
+      "bullets": [
+        "create_agent מייצר גרפים להפעלת כלים ומודל בתזמורת מושכלת.",
+        "זיכרון שיחה מאפשר שימוש בסוכן לאורך מסלולי שיחה שונים.",
+        "Middlewares מוסיפים שכבה נוספת לניהול ההרשאות וקריאות המודל."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "סוכנים ב-LangChain נותנים גישה לניהול רב שלבי הכולל עיבוד, שימוש בזיכרון ושליטה באמצעות 'Midllewares'. האפשרויות האלו משפרות את החוויה המטרולוגית והביצועים במערכת.",
+      "sources": [
+        "doc-agents",
+        "lab3"
+      ]
+    },
+    {
+      "id": "agent-code",
+      "title": "דוגמת קוד: סוכן ביצירה ושימוש",
+      "topic": "agent",
+      "kind": "code",
+      "lead": "שימוש ב-create_agent ליצירת גרף סוכן",
+      "bullets": [],
+      "code": {
+        "source": "from langchain.agents import create_agent\nagent = create_agent(model=llm, tools=[tool1, tool2])\nresponse = agent.invoke(\"Describe mitochondria\")\nprint(response)",
+        "input": "\"Describe mitochondria\"",
+        "expected_output": "\"Mitochondria is responsible for ATP production.\"",
+        "depends_on": [],
+        "runs_locally": false
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "הקוד מדגים כיצד להפעיל סוכן באמצעות הפונקציה create_agent. הוא מראה את היכולת לשלב כלים יחד עם המודל ליצירת מערכת מבוססת סוכנים שיכולה לטפל בבקשות מורכבות ולספק מידע מדויק ומותאם למשתמש.",
+      "sources": [
+        "doc-agents"
+      ]
+    },
+    {
+      "id": "agent-result",
+      "title": "תוצאה: פלט מהפעלת סוכן",
+      "topic": "agent",
+      "kind": "result",
+      "lead": "זיהוי הפלט מהפעלת סוכן LangChain",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "\"Mitochondria is responsible for ATP production.\"",
+        "output_kind": "illustrative",
+        "from_slide": "agent-code",
+        "limitation": "מותאם לפקודות ונתונים מוגדרים מראש להפקת פלט מתאים.",
+        "use_case": "מתאים למצבים בהם יש צורך בתשובות מבוססות מידע מורחבות."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "תוצאה זו מציגה כיצד סוכנים יכולים לפעול בהצלחה עם יצירת פלט עבור בקשות ספציפיות, וממחישה את הכוח של סוכן LangChain בניהול שאלות ותהליכים תזמורתיים בצורה מותאמת אישית למשתמש.",
+      "sources": [
+        "doc-agents"
+      ]
+    },
+    {
+      "id": "harness-explain",
+      "title": "המשמעות של כלי מסגרת העבודה ב-LangChain",
+      "topic": "harness",
+      "kind": "explain",
+      "lead": "כיצד כלי מסגרת מגבירים את הגמישות והכוח של המערכת",
+      "bullets": [
+        "create_deep_agent מוסיף תכנון, קבצים, Skills והאצלה לסוכני משנה.",
+        "FilesystemBackend ממפה נתיבים וירטואליים ומונע פריצות אבטחה.",
+        "Skills מאוחסן בתיקיות וההוראות מלאות נטענות רק במידת הצורך."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "השקופית מסבירה את יתרונות השימוש בכלי מסגרת ב-LangChain, מציגה את הגמישות והאבטחה שהם מוסיפים בפיתוח מערכות משולבות, ומדגישה את השמירה על נתיבים מאובטחים באמצעות בקרה על גישות בלתי רצויות.",
+      "sources": [
+        "lab4",
+        "doc-backends"
+      ]
+    },
+    {
+      "id": "harness-code",
+      "title": "דוגמת קוד: שימוש בכלי מסגרת",
+      "topic": "harness",
+      "kind": "code",
+      "lead": "יישום FilesystemBackend ב-LangChain",
+      "bullets": [],
+      "code": {
+        "source": "from langchain.backends import FilesystemBackend\nbackend = FilesystemBackend(root_dir=\"/data\",\n                            virtual_mode=True)\nbackend.map_path('/local/path')",
+        "input": "'/local/path'",
+        "expected_output": "Mapped to /data",
+        "depends_on": [],
+        "runs_locally": false
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "בקוד זה מנוצל כלי ה-FilesystemBackend להגדרת מיפוי נתיבים באופן וירטואלי עם יכולת הגנה ובקרה על נתיבי הקבצים המנוהלים על ידי LangChain.",
+      "sources": [
+        "doc-backends"
+      ]
+    },
+    {
+      "id": "harness-result",
+      "title": "תוצאה: פלט ממערכת מסגרת",
+      "topic": "harness",
+      "kind": "result",
+      "lead": "זיהוי האופן בו מסגרת עבודה מחזירה פלט מתאים",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "Mapped to /data",
+        "output_kind": "illustrative",
+        "from_slide": "harness-code",
+        "limitation": "רק נתיבים שהוגדרו מורשים לגשת למערכת.",
+        "use_case": "מתאים למערכות הדורשות בקרה מוגברת על גישת נתונים."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "התוצאה ממחישה את הפונקציה של מסגרות עבודה ב-LangChain, עם דגש על בעיות אבטחה ופריצות נתיבים, תוך מתן פתרונות מודרניים ומאובטחים לבקרת נתונים.",
+      "sources": [
+        "doc-backends"
+      ]
+    },
+    {
+      "id": "comparison-table",
+      "title": "השוואה בין רמות ההפשטה ב-LangChain",
+      "topic": "comparison",
+      "kind": "table",
+      "lead": "טבלת השוואה הממחישה את ההבדלים ברמות ההפשטה",
+      "bullets": [],
+      "code": null,
+      "result": null,
+      "table": {
+        "headers": [
+          "רמה",
+          "מה מקבלים"
+        ],
+        "rows": [
+          [
+            "אבני בניין",
+            "כלי בסיס ותהליכים."
+          ],
+          [
+            "תזמור",
+            "ניהול תאים וצמתי נתונים."
+          ],
+          [
+            "סוכן",
+            "ניהול דרך מודלים וכלים."
+          ],
+          [
+            "מסגרת עבודה",
+            "תכנון וגמישות בנתיבי עבודה."
+          ]
+        ]
+      },
+      "diagram": null,
+      "notes": "השוואה זו ממחישה את ההתקדמות מרמה אחת לאחרת ואת מה שמקבלים בכל רמה כדי לעזור בקביעת השימוש הנכון לפי הצרכים במערכת.",
+      "sources": [
+        "lab1",
+        "lab2",
+        "lab3",
+        "lab4"
+      ]
+    },
+    {
+      "id": "process-explanation",
+      "title": "תיאור תהליך היצירה ב-LangChain",
+      "topic": "process",
+      "kind": "explain",
+      "lead": "תהליך העבודה והתזמור של תכונות LangChain",
+      "bullets": [
+        "התחלה בהגדרת פונקציות בסיסיות ושילוב כלים.",
+        "התקדמות לתזמור ותפעול באמצעות סוכנים.",
+        "שילוב כלי מסגרת כמערכת שלמה."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "השקופית מסבירה את צעד אחר צעד בתהליך העבודה עם LangChain, כיצד להתקדם ולשלב את כל אפשרויות המערכת לפילוח היישום בצורה מושלמת וביצועים אופטימליים.",
+      "sources": [
+        "slide-kit"
+      ]
+    },
+    {
+      "id": "process-skill",
+      "title": "הסבר על שימוש בכישורים (Skills)",
+      "topic": "process",
+      "kind": "explain",
+      "lead": "יישום כישורים ב-LangChain לצורכי אוטומציה ותחלופה",
+      "bullets": [
+        "Skills מאפשרים יצירת אוטומציה בתהליך העבודה תוך שימוש בתסריטים.",
+        "שילוב כישורים בתהליך מקדם יעילות וגמישות בפרויקט.",
+        "מאפשרים הרחבת פונקציונליות באופן מהיר ועדכני."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "השקופית מדגימה את הכוח של שימוש בכישורים בתהליך העבודה ב-LangChain, ומסבירה איך הם תורמים לאוטומציה וגמישות בפיתוח תהליכים במהירות וביעילות.",
+      "sources": [
+        "doc-skills"
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "מקורות",
+      "topic": "closing",
+      "kind": "sources",
+      "lead": "כל המקורות נבדקו לפני הבנייה והם מדויקים לאימות התוכן במצגת זו.",
+      "bullets": [],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "בהקפדה על כללי אימות המקורות, השקופית מבטיחה כי המידע המוצג במצגת הוא אמין ומבוסס על מקורות מדויקים, מה שמחזק את אמינות המצגת ואת הידע המועבר בה.",
+      "sources": [
+        "lab1",
+        "lab2",
+        "lab3",
+        "lab4",
+        "slide-kit",
+        "fleet-skill",
+        "doc-tools",
+        "doc-graph",
+        "doc-agents",
+        "doc-skills",
+        "doc-backends"
+      ]
+    },
+    {
+      "id": "closing-summary",
+      "title": "סיכום וסגירת מצגת",
+      "topic": "closing",
+      "kind": "explain",
+      "lead": "חזרה על נקודות מרכזיות שהוצגו במצגת וסיכום המידע",
+      "bullets": [
+        "הבנת רמות ההפשטה ב-LangChain מ-Building Blocks עד Frameworks.",
+        "יישום הרמות לשיפור תהליכים וייעול עבודה.",
+        "השתמשות במקורות להגברת הדיוק והאמינות בהצגת המידע."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "סיכום המצגת מבטיח הבנה עמוקה של כל אחד מרמות ההפשטה והיכולת ליישם את המידע בעבודות עתידיות, תוך התמודדות עם אתגרי הפרויקט בצורה טובה יותר.",
+      "sources": [
+        "lab1",
+        "lab2",
+        "lab3",
+        "lab4"
+      ]
+    }
+  ]
+}

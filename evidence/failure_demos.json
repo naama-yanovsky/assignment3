@@ -1,0 +1,90 @@
+[
+  {
+    "case": "רמה חסרה",
+    "injected": "נמחקו שלוש שקופיות הסוכן",
+    "detected": {
+      "status": "spec_rejected",
+      "file_created": false,
+      "errors": [
+        {
+          "check": "coverage",
+          "where": "deck",
+          "message": "19 שקופיות, נדרש 20-24"
+        },
+        {
+          "check": "coverage",
+          "where": "agent",
+          "message": "רק 0 שקופיות תוכן לרמה, נדרשות 3"
+        },
+        {
+          "check": "coverage",
+          "where": "agent",
+          "message": "חסרה שקופית מנגנון ו-API"
+        },
+        {
+          "check": "coverage",
+          "where": "agent",
+          "message": "חסרה שקופית קוד עם קלט"
+        }
+      ]
+    },
+    "handling": "הבנייה נעצרה לפני יצירת קובץ; השקופיות הוחזרו ל-outline",
+    "after_fix": {
+      "status": "ok",
+      "file_created": true,
+      "errors": []
+    }
+  },
+  {
+    "case": "נתיב פלט מחוץ לתיקייה",
+    "injected": "output_name = ../../outside",
+    "detected": {
+      "status": "failed",
+      "file_created": false,
+      "errors": [
+        {
+          "check": "path",
+          "where": "build_deck",
+          "message": "output_name חייב להיות שם קובץ פשוט באנגלית: '../../outside'"
+        }
+      ]
+    },
+    "handling": "הכלי דחה את השם; נבנה מחדש עם שם קובץ פשוט",
+    "after_fix": {
+      "status": "ok",
+      "file_created": true,
+      "errors": []
+    }
+  },
+  {
+    "case": "חריגה מאילוץ פריסה",
+    "injected": "שורת קוד באורך 89 תווים",
+    "detected": {
+      "status": "spec_rejected",
+      "file_created": false,
+      "errors": [
+        {
+          "check": "layout",
+          "where": "blocks-code",
+          "message": "16 שורות קוד, המותר 15"
+        },
+        {
+          "check": "layout",
+          "where": "blocks-code",
+          "message": "שורת קוד באורך 89, המותר 62"
+        },
+        {
+          "check": "evidence",
+          "where": "blocks-result",
+          "message": "הפלט המוצהר שונה מהפלט שנמדד. נמדד: {'name': 'AI Engineering', 'prerequisite': 'Python'}\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ]
+    },
+    "handling": "השורה קוצרה ב-spec, בלי להקטין גופן",
+    "after_fix": {
+      "status": "ok",
+      "file_created": true,
+      "errors": []
+    }
+  }
+]

@@ -1,16 +1,10 @@
 {
   "round": 0,
   "output": "deck_r0.pptx",
-  "slide_count": 0,
-  "errors": [
-    {
-      "check": "file",
-      "where": "outline.json",
-      "message": "הסוכן לא כתב outline"
-    }
-  ],
+  "slide_count": 22,
+  "errors": [],
   "fixed_since_last": [],
-  "model_calls": 5,
+  "model_calls": 17,
   "agent_error": null,
-  "pdf_exporter": null
+  "pdf_exporter": "LibreOffice"
 }

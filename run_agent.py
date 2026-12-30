@@ -15,6 +15,8 @@ def publish(report: dict) -> None:
         raise SystemExit("לא מפרסמים: נדרשת ריצת סוכן אמיתית שהצליחה וקראה את ה-Skill")
     run_dir, dst = paths.ROOT / report["run_dir"], paths.ROOT / "submission"
     dst.mkdir(exist_ok=True)
+    for old in dst.glob("report_r*.json"):      # דוחות של ריצה קודמת
+        old.unlink()
     last = report["rounds"][-1]["output"].removesuffix(".pptx")
     names = {f"{last}.pptx": "four_levels.pptx", f"{last}.pdf": "four_levels.pdf",
              "outline.json": "outline.json", "trace.jsonl": "trace.jsonl", "final_report.json": "final_report.json"}

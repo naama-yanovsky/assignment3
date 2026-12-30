@@ -14,7 +14,7 @@ from pathlib import Path
 
 from deckgen import paths
 from deckgen.export import check_pdf, export_pdf
-from deckgen.tools import build_from_spec
+from deckgen.tools import build_from_spec, scenario_tool
 
 
 def main() -> int:
@@ -25,7 +25,8 @@ def main() -> int:
     run = paths.WORKSPACE / "runs" / datetime.now().strftime("local_%Y%m%d_%H%M%S")
     run.mkdir(parents=True)
     shutil.copy(args.spec, run / "outline.json")
-    report = build_from_spec("/" + (run / "outline.json").relative_to(paths.WORKSPACE).as_posix(), args.name)
+    report = build_from_spec("/" + (run / "outline.json").relative_to(paths.WORKSPACE).as_posix(), args.name,
+                             tool_name=None if "reference" in args.spec else scenario_tool())
     if report["path"]:
         pdf, how = export_pdf(paths.resolve_inside(report["path"]))
         report |= {"pdf": pdf.name if pdf else None, "pdf_exporter": how}

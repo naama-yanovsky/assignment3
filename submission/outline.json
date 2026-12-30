@@ -1,213 +1,232 @@
 {
-  "title": "LangChain Abstraction Levels",
-  "scenario": "עוזר ביולוגיה של התא",
+  "title": "ארבע רמות ההפשטה ב-LangChain דרך עוזר ביולוגיה של התא",
+  "scenario": "עוזר ביולוגיה של התא: מאגר מקומי CELL_DATA, הכלי organelle_lookup, והדוגמה MITO בכל הרמות.",
   "slides": [
     {
       "id": "opening-title",
-      "title": "מבוא להיררכיית LangChain",
+      "title": "ארבע רמות ההפשטה ב-LangChain",
       "topic": "opening",
       "kind": "title",
-      "lead": "היכרות עם רמות ההפשטה של LangChain למצגות מתקדמות",
-      "bullets": [],
-      "code": null,
-      "result": null,
-      "table": null,
-      "diagram": null,
-      "notes": "המטרה של מצגת זו היא להדריך את התלמידים במדעי המחשב וביולוגיה על ארבע רמות ההפשטה של LangChain, להציג דוגמאות קוד קצרות ולהמחיש את התהליך הכולל של כל רמה.",
-      "sources": [
-        "fleet-skill"
-      ]
-    },
-    {
-      "id": "opening-goals",
-      "title": "מטרות המצגת",
-      "topic": "opening",
-      "kind": "explain",
-      "lead": "הבנת מטרות הלימוד במצגת זו",
+      "lead": "נלמד את אותה משימה בארבע רמות כדי לראות מה נחסך ומה נשאר באחריותנו.",
       "bullets": [
-        "להבין את תפקיד כל רמת הפשטה ב-LangChain.",
-        "לדעת לקרוא ולהבין דוגמאות קוד בכל רמה.",
-        "לבחור את הרמה הנכונה בהתאם לצורך ולהבין מה נשאר בתחום אחריות הפיתוח."
+        "נשתמש בכל הרמות באותו מאגר מקומי בשם CELL_DATA.",
+        "נשתמש בכל הרמות באותו כלי בשם organelle_lookup.",
+        "הדוגמה בכל הרמות תתחיל מהקוד MITO."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "השקופית מגדירה את המטרות הלימודיות, ומסבירה כיצד כל רמת הפשטה בלנגצ'יין מסייעת בהשגת מטרות לימודיות אלו על ידי מתן אפשרות לאינטראקציה חלקה בין הנתונים והתהליכים.",
-      "sources": [
-        "lab1"
-      ]
-    },
-    {
-      "id": "opening-architecture",
-      "title": "ארכיטקטורת LangChain",
-      "topic": "opening",
-      "kind": "diagram",
-      "lead": "דיאגרמה המציגה את המבנה הכולל של LangChain ואת האינטראקציות בין הרמות",
-      "bullets": [],
-      "code": null,
-      "result": null,
-      "table": null,
-      "diagram": {
-        "nodes": [
-          "קלט\\nהודעות וכלים",
-          "עיבוד\\nתזמור וסוכן",
-          "פלט\\nסיכום ואחסון"
-        ],
-        "caption": "הדרימה היא מימין לשמאל, משלב קלט נתונים מהמודול ועד לקבלת פלט סופי שאוחסן."
-      },
-      "notes": "השקופית מתארת את יחסי הגומלין בין חלקי המערכת השונים - הקלט, התהליך והפלט. היא ממחישה כיצד כל רכיב מתקשר עם רכיבי המערכת האחרים כדי להגיע לפתרון כולל ויעיל.",
-      "sources": [
-        "doc-tools",
-        "doc-skills"
-      ]
-    },
-    {
-      "id": "building-blocks-explain",
-      "title": "הבנת אבני הבניין של LangChain",
-      "topic": "building_blocks",
-      "kind": "explain",
-      "lead": "כיצד אבני הבניין של LangChain מייעלות את תהליך הפיתוח",
-      "bullets": [
-        "ChatOpenAI מעבד הודעות, ומחזיר AIMessage ולא סתם מחרוזת.",
-        "פונקציית @tool הופכת כל פונקציה לכלי שמותאם לשימוש ב-LangChain.",
-        "llm.bind_tools מפרסם כלים ומאפשר עבודה משולבת עם המודל הם כחלק מהפלט."
-      ],
-      "code": null,
-      "result": null,
-      "table": null,
-      "diagram": null,
-      "notes": "המצגת מציגה מושגי יסוד ב-LangChain וכיצד ניתן להפעיל בהם כלים מבוססי שימוש במודלים פונקציונאליים, המסייעים בהבנת תהליכי העבודה של המערכת.",
+      "notes": "פתחו בתמונה הגדולה: לא מחליפים בעיה, אלא משנים את רמת ההפשטה. הדגישו שהתרחיש נשאר קבוע, כדי שהשוואה בין הרמות תהיה הוגנת וברורה לסטודנטים.",
       "sources": [
         "lab1",
         "doc-tools"
       ]
     },
     {
-      "id": "building-blocks-code",
-      "title": "דוגמת קוד: שימוש ב-ChatOpenAI",
-      "topic": "building_blocks",
-      "kind": "code",
-      "lead": "איך להשתמש ב-ChatOpenAI לקריאת הודעות והפעלת כלים",
-      "bullets": [],
-      "code": {
-        "source": "from langchain.chat_models import ChatOpenAI\nllm = ChatOpenAI()\nresponse = llm.invoke([{\"role\": \"user\",\n\"content\": \"תעשה כלשהו\"}])\nprint(response.content)",
-        "input": "[{\"role\": \"user\", \"content\": \"תעשה כלשהו\"}]",
-        "expected_output": "AIMessage(content='...')",
-        "depends_on": [],
-        "runs_locally": false
-      },
-      "result": null,
-      "table": null,
-      "diagram": null,
-      "notes": "שקופית זו מדגימה כיצד להשתמש ב-ChatOpenAI בהגדרת תהליך המשתמש בהודעות מותאמות אישית להפקת פלט המבוסס על תהליך מובנה בתוך המודל.",
-      "sources": [
-        "lab1"
-      ]
-    },
-    {
-      "id": "building-blocks-result",
-      "title": "תוצאה: פלט של ChatOpenAI",
-      "topic": "building_blocks",
-      "kind": "result",
-      "lead": "הבנה של הפלט שמספק ChatOpenAI בהפעלת המודל",
-      "bullets": [],
-      "code": null,
-      "result": {
-        "output": "AIMessage(content='הצלחה במימוש הפקודה')",
-        "output_kind": "illustrative",
-        "from_slide": "building-blocks-code",
-        "limitation": "המודל מעבד רק הודעות מוגדרות מראש.",
-        "use_case": "מתאים לאינטראקציות מבוססות טקסט כמו עוזרי צ'אט."
-      },
-      "table": null,
-      "diagram": null,
-      "notes": "תוצאה זו ממחישה את התוכן המצופה מהפעלת המודל עם הודעות מותאמות, עם שימת דגש על ההגבלה של מודלים לעיבוד קלט מסוים בלבד.",
-      "sources": [
-        "lab1"
-      ]
-    },
-    {
-      "id": "orchestration-explain",
-      "title": "התזמור בשכבת LangChain",
-      "topic": "orchestration",
+      "id": "opening-goals",
+      "title": "מטרות: מה נרצה לדעת בסוף",
+      "topic": "opening",
       "kind": "explain",
-      "lead": "כיצד התזמור ב-LangChain מקשרים תהליכים עם מודל",
+      "lead": "המטרה היא לבחור רמה לפי הצורך, לא לפי יוקרה או לפי שם גדול יותר.",
       "bullets": [
-        "State הוא החוזה שמנהל את הנתונים בכל צומת.",
-        "שיטות לעדכון state כוללות דריסה ושימוש ב-reduers כמו add_messages.",
-        "לפני הפעלת גרף תזמור, יש לקרוא ל-compile() לוודא שהצמתים מוכנים."
+        "נלמד מה עושה כל אחת מארבע רמות ההפשטה לפי ה-API המרכזי שלה.",
+        "נקרא בכל רמה דוגמת קוד קצרה, ונזהה מה הקלט ומה הפלט.",
+        "נראה מה נחסך למפתח בכל רמה, ומה עדיין נשאר באחריותו.",
+        "נבחר את הרמה הפשוטה ביותר שפותרת את הבעיה, כי רמה גבוהה אינה הבטחה לאיכות."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "שקופית זו מסבירה את תפקיד התזמור במערכת LangChain, כיצד הוא מאפשר קישור הולם בין הנתונים והמודל, וכיצד יש להפעיל את התהליך בצורה נכונה.",
+      "notes": "זו שקופית ציפיות. חשוב לומר כבר כאן שרמה גבוהה לא מבטיחה תשובה טובה יותר. היא רק מעבירה חלק מהעבודה למסגרת, ועדיין צריך לבדוק תוצר, מגבלות וגבולות.",
+      "sources": [
+        "lab1"
+      ]
+    },
+    {
+      "id": "opening-architecture",
+      "title": "מפת הרמות וה-API המרכזי",
+      "topic": "opening",
+      "kind": "diagram",
+      "lead": "כל רמה מוסיפה מעטפת חדשה סביב אותה משימת חיפוש באברוני התא.",
+      "bullets": [
+        "בכל הרמות נשארים אותו מאגר, אותו כלי ואותו קוד דוגמה.",
+        "המעבר ימינה מוסיף אוטומציה, אבל גם מסתיר יותר החלטות."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": {
+        "nodes": [
+          "אבני בניין\nChatOpenAI + @tool",
+          "תזמור\nStateGraph",
+          "סוכן\ncreate_agent",
+          "מסגרת עבודה\ncreate_deep_agent"
+        ],
+        "caption": "אותו תרחיש עובר מארבע רמות של שליטה והאצלה."
+      },
+      "notes": "עברו על התרשים מימין לשמאל. בכל תיבה אמרו מהו ה-API שבמרכז הרמה. זה יעזור לסטודנטים לזכור שכל רמה מזוהה דרך קריאת קוד טיפוסית אחת.",
+      "sources": [
+        "doc-tools",
+        "doc-graph",
+        "doc-agents",
+        "lab4"
+      ]
+    },
+    {
+      "id": "bb-explain",
+      "title": "רמה 1: המודל מבקש, הקוד מפעיל",
+      "topic": "building_blocks",
+      "kind": "explain",
+      "lead": "ברמת אבני הבניין המודל רק מבקש כלי, והקוד שלנו עדיין מפעיל אותו ומחזיר תשובה.",
+      "bullets": [
+        "@tool הופך פונקציה לכלי, עם שם מהפונקציה, תיאור מה-docstring וסכמה מה-type hints.",
+        "כאשר קושרים כלים למודל, המודל מחזיר בקשת כלי ב-tool_calls, אבל הפונקציה עדיין לא רצה.",
+        "הקוד שלנו מפעיל את הכלי ומחזיר ToolMessage עם אותו tool_call_id.",
+        "אין זיכרון בין קריאות, ולכן כל פנייה עומדת בפני עצמה."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "זו הרמה הכי מפורשת. חשוב להבדיל בין בקשת כלי של המודל לבין ההפעלה בפועל. כאן המפתח שולט בלולאה, בזיכרון ובחיבור בין בקשה לתוצאה.",
+      "sources": [
+        "doc-tools",
+        "lab1"
+      ]
+    },
+    {
+      "id": "bb-code",
+      "title": "קוד רמה 1: כלי מקומי לקטלוג התא",
+      "topic": "building_blocks",
+      "kind": "code",
+      "lead": "כאן כל הלוגיקה אצלנו: מאגר מקומי, כלי פשוט, והפעלה ישירה עם הקלט MITO.",
+      "bullets": [],
+      "code": {
+        "source": "from langchain_core.tools import tool\n\nCELL_DATA = {\n    \"MITO\": {\"name\": \"Mitochondria\",\n             \"function\": \"Energy production (ATP)\"},\n    \"RIBO\": {\"name\": \"Ribosome\",\n             \"function\": \"Protein synthesis\"},\n}\n\n@tool\ndef organelle_lookup(code: str) -> dict:\n    \"\"\"Look up an organelle in the local catalog.\"\"\"\n    missing = {\"error\": \"Unknown code\"}\n    return CELL_DATA.get(code.upper(), missing)\nprint(organelle_lookup.invoke({\"code\": \"MITO\"}))",
+        "input": "{\"code\": \"MITO\"}",
+        "expected_output": "{'name': 'Mitochondria', 'function': 'Energy production (ATP)'}",
+        "depends_on": [],
+        "runs_locally": true
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "שימו לב שהקוד לא צריך מודל או רשת. לכן זו דוגמה מדידה. הכלי הוא רק עטיפה לפונקציה, והקריאה invoke מקבלת מילון שמתאים לשדה code.",
+      "sources": [
+        "doc-tools",
+        "lab1"
+      ]
+    },
+    {
+      "id": "bb-result",
+      "title": "פלט רמה 1: תשובה ישירה מהקטלוג",
+      "topic": "building_blocks",
+      "kind": "result",
+      "lead": "ברמה הראשונה קיבלנו עובדה מקומית ישירות מהכלי, בלי לולאת מודל ובלי זיכרון.",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "{'name': 'Mitochondria', 'function': 'Energy production (ATP)'}",
+        "output_kind": "measured",
+        "from_slide": "bb-code",
+        "limitation": "אין זיכרון ואין לולאה, ולכן זו לא שיחה מרובת צעדים.",
+        "use_case": "מתאים לקריאה אחת או שתיים כשצריך שליטה מלאה בהפעלה."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "קשרו בין הפלט למבנה הנתונים ב-CELL_DATA. זה פלט שנמדד מקומית, ולכן אפשר לסמוך עליו כהדגמה. מצד שני, הוא לא מראה שיחה ולא ניתוב דינמי.",
+      "sources": [
+        "lab1"
+      ]
+    },
+    {
+      "id": "orch-explain",
+      "title": "רמה 2: StateGraph מנהל את הזרימה",
+      "topic": "orchestration",
+      "kind": "explain",
+      "lead": "StateGraph הופך מצב וצמתים לתרשים זרימה מפורש, אבל אנחנו עדיין מגדירים ידנית את מבנה התהליך.",
+      "bullets": [
+        "StateGraph בונה גרף שבו State הוא חוזה הנתונים, וכל צומת מחזיר עדכון חלקי למצב.",
+        "ברירת המחדל לעדכון שדה היא דריסה, ורק reducer מגדיר צירוף אחר כמו add_messages.",
+        "קשת רגילה מעבירה תמיד לאותו צומת, וקשת מותנית בוחרת המשך לפי מצב נוכחי.",
+        "חובה לבצע compile לפני invoke, ו-ToolNode עם tools_condition מוסיפים לולאת מודל וכלים."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "כאן כדאי לומר את השם StateGraph במפורש, כי זה ה-API המרכזי של הרמה. הוא נותן לנו שפה לבניית תהליך: מצב, צמתים וקשתות. אבל התכנון עדיין נשאר בידיים שלנו.",
       "sources": [
         "doc-graph",
         "lab2"
       ]
     },
     {
-      "id": "orchestration-code",
-      "title": "דוגמת קוד: הפעלת תזמור בצומת",
+      "id": "orch-code",
+      "title": "קוד רמה 2: גרף חיפוש קצר",
       "topic": "orchestration",
       "kind": "code",
-      "lead": "מימוש תזמור באמצעות GraphNode ו-State",
+      "lead": "אותו כלי מהשקופית הקודמת נכנס עכשיו לצומת בגרף עם state ברור.",
       "bullets": [],
       "code": {
-        "source": "from langchain.graph import Graph\nstate = GraphState()\nnode1 = GraphNode(func=lambda s: s.update(messages=['Hello']))\nstate = node1(state)\nprint(state.get('messages'))",
-        "input": "GraphState עם הודעות",
-        "expected_output": "['Hello']",
-        "depends_on": [],
-        "runs_locally": false
+        "source": "from typing import TypedDict\nfrom langgraph.graph import StateGraph, START, END\n\nclass State(TypedDict):\n    code: str\n    facts: dict\n\ndef lookup(state):\n    return {\"facts\": organelle_lookup.invoke(state[\"code\"])}\n\nbuilder = StateGraph(State)\nbuilder.add_node(\"lookup\", lookup)\nbuilder.add_edge(START, \"lookup\")\nbuilder.add_edge(\"lookup\", END)\nprint(builder.compile().invoke({\"code\": \"MITO\"}))",
+        "input": "{\"code\": \"MITO\"}",
+        "expected_output": "{'code': 'MITO', 'facts': {'name': 'Mitochondria', 'function': 'Energy production (ATP)'}}",
+        "depends_on": [
+          "bb-code"
+        ],
+        "runs_locally": true
       },
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "דוגמת הקוד מדגימה כיצד להגדיר צומת גרף שמפעיל את state בצורה יעילה, כאשר הפלט מצפה לרשימת הודעות מעודכנת לפי ההגדרה בצומת.",
+      "notes": "שימו לב שאין כאן הגדרה חוזרת של הכלי. depends_on אומר שהקוד מסתמך על שקופית רמה 1. הצומת lookup מחזיר רק עדכון חלקי, והגרף מוסיף אותו ל-state הסופי.",
       "sources": [
-        "doc-graph"
+        "doc-graph",
+        "lab2"
       ]
     },
     {
-      "id": "orchestration-result",
-      "title": "תוצאה: פלט מתזמור צמתים",
+      "id": "orch-result",
+      "title": "פלט רמה 2: מצב סופי אחרי צומת אחד",
       "topic": "orchestration",
       "kind": "result",
-      "lead": "זיהוי הפלט מהפעלת תזמור בצומת LangChain",
+      "lead": "ברמה השנייה לא רק קיבלנו עובדה, אלא שמרנו אותה במצב שמוגדר מראש.",
       "bullets": [],
       "code": null,
       "result": {
-        "output": "['Hello']",
-        "output_kind": "illustrative",
-        "from_slide": "orchestration-code",
-        "limitation": "קיים צורך לוודא שכל הנתונים מועברים נכון בין הצמתים.",
-        "use_case": "מתאים עבור תזמורים בהם יש כמות גדולה של נתונים שעוברים בעיבוד שוטף."
+        "output": "{'code': 'MITO', 'facts': {'name': 'Mitochondria', 'function': 'Energy production (ATP)'}}",
+        "output_kind": "measured",
+        "from_slide": "orch-code",
+        "limitation": "צריך לתכנן ולתחזק כל צומת בגרף בעצמנו.",
+        "use_case": "מתאים לתהליך עם שלבים וענפים ידועים מראש."
       },
       "table": null,
       "diagram": null,
-      "notes": "התוצאה מייצגת את יכולת התזמור לניהול נתונים בכמות רבה בצורה שוטפת ומתואמת, באמצעות הצמתים של LangChain. זה מאפשר ניתוב נתונים בצורה חכמה בעבודה עם גרפים מורכבים.",
+      "notes": "זה עדיין פלט מדיד מקומי, אבל עכשיו הוא כולל גם את הקלט וגם את התוצאה בתוך state. כך אפשר להוסיף שלבים נוספים בלי לאבד את מבנה הנתונים.",
       "sources": [
         "doc-graph"
       ]
     },
     {
       "id": "agent-explain",
-      "title": "מנגנון עבודה עם סוכן ב-LangChain",
+      "title": "רמה 3: הגרף מוכן, האחריות לא נעלמת",
       "topic": "agent",
       "kind": "explain",
-      "lead": "הבנה כיצד סוכנים יכולים לשפר את תהליך העבודה ב-LangChain",
+      "lead": "create_agent נותן לולאת מודל וכלים מוכנה, אבל המפתח עדיין קובע כלים, מגבלות ובדיקת תשובה.",
       "bullets": [
-        "create_agent מייצר גרפים להפעלת כלים ומודל בתזמורת מושכלת.",
-        "זיכרון שיחה מאפשר שימוש בסוכן לאורך מסלולי שיחה שונים.",
-        "Middlewares מוסיפים שכבה נוספת לניהול ההרשאות וקריאות המודל."
+        "create_agent מחזיר גרף מוכן שמריץ לולאת מודל וכלים.",
+        "זיכרון שיחה נשמר דרך checkpointer יחד עם thread_id.",
+        "Middleware יכול להתערב בלולאה, למשל להגביל קריאות או לדרוש אישור אנושי.",
+        "תמיד יש תקרת צעדים, אבל ברירת המחדל גבוהה מאוד ולכן קובעים גבול נמוך משלנו."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "סוכנים ב-LangChain נותנים גישה לניהול רב שלבי הכולל עיבוד, שימוש בזיכרון ושליטה באמצעות 'Midllewares'. האפשרויות האלו משפרות את החוויה המטרולוגית והביצועים במערכת.",
+      "notes": "כאן יש קפיצה גדולה בנוחות. כבר לא בונים ידנית גרף לולאה. אבל לא מוותרים על הנדסה: צריך לבחור כלים טובים, לקבוע מגבלות, ולבדוק שהתשובה הסופית באמת נכונה.",
       "sources": [
         "doc-agents",
         "lab3"
@@ -215,207 +234,308 @@
     },
     {
       "id": "agent-code",
-      "title": "דוגמת קוד: סוכן ביצירה ושימוש",
+      "title": "קוד רמה 3: סוכן עם זיכרון שיחה",
       "topic": "agent",
       "kind": "code",
-      "lead": "שימוש ב-create_agent ליצירת גרף סוכן",
+      "lead": "אותו כלי נכנס לסוכן מוכן, עם בקשה לענות בעברית וזיכרון לפי thread_id.",
       "bullets": [],
       "code": {
-        "source": "from langchain.agents import create_agent\nagent = create_agent(model=llm, tools=[tool1, tool2])\nresponse = agent.invoke(\"Describe mitochondria\")\nprint(response)",
-        "input": "\"Describe mitochondria\"",
-        "expected_output": "\"Mitochondria is responsible for ATP production.\"",
-        "depends_on": [],
+        "source": "from langchain.agents import create_agent\nfrom langgraph.checkpoint.memory import InMemorySaver\n\nagent = create_agent(\n    model=llm,\n    tools=[organelle_lookup],\n    system_prompt=\"Answer in Hebrew. Use organelle_lookup.\",\n    checkpointer=InMemorySaver(),\n)\nconfig = {\"configurable\": {\"thread_id\": \"student-1\"}}\nquestion = \"What is MITO?\"\nresult = agent.invoke(\n    {\"messages\": [(\"user\", question)]}, config)\nprint(result[\"messages\"][-1].content)",
+        "input": "What is MITO?",
+        "expected_output": "MITO הוא מיטוכונדריה, ותפקידה ייצור אנרגיה (ATP).",
+        "depends_on": [
+          "bb-code"
+        ],
         "runs_locally": false
       },
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "הקוד מדגים כיצד להפעיל סוכן באמצעות הפונקציה create_agent. הוא מראה את היכולת לשלב כלים יחד עם המודל ליצירת מערכת מבוססת סוכנים שיכולה לטפל בבקשות מורכבות ולספק מידע מדויק ומותאם למשתמש.",
+      "notes": "שימו לב שה-system_prompt מבקש תשובה בעברית, ולכן גם הפלט המוצג בעברית. InMemorySaver נותן זיכרון שיחה, אבל רק כשמזהים את אותה שיחה דרך thread_id קבוע.",
       "sources": [
-        "doc-agents"
+        "doc-agents",
+        "lab3"
       ]
     },
     {
       "id": "agent-result",
-      "title": "תוצאה: פלט מהפעלת סוכן",
+      "title": "פלט רמה 3: תשובה בעברית מהסוכן",
       "topic": "agent",
       "kind": "result",
-      "lead": "זיהוי הפלט מהפעלת סוכן LangChain",
+      "lead": "הסוכן בוחר אם לקרוא לכלי ומחזיר תשובה בשפה של הבקשה שהגדרנו לו.",
       "bullets": [],
       "code": null,
       "result": {
-        "output": "\"Mitochondria is responsible for ATP production.\"",
+        "output": "MITO הוא מיטוכונדריה, ותפקידה ייצור אנרגיה (ATP).",
         "output_kind": "illustrative",
         "from_slide": "agent-code",
-        "limitation": "מותאם לפקודות ונתונים מוגדרים מראש להפקת פלט מתאים.",
-        "use_case": "מתאים למצבים בהם יש צורך בתשובות מבוססות מידע מורחבות."
+        "limitation": "המודל מחליט אם לקרוא לכלי, ולכן צריך לבדוק את התשובה.",
+        "use_case": "מתאים לשיחה עם כמה כלים כשהסדר עשוי להשתנות."
       },
       "table": null,
       "diagram": null,
-      "notes": "תוצאה זו מציגה כיצד סוכנים יכולים לפעול בהצלחה עם יצירת פלט עבור בקשות ספציפיות, וממחישה את הכוח של סוכן LangChain בניהול שאלות ותהליכים תזמורתיים בצורה מותאמת אישית למשתמש.",
+      "notes": "זה פלט המחשה, לא מדידה מקומית. הסוכן כנראה יקרא לכלי, אבל זו החלטת המודל בתוך הלולאה. לכן עדיין נדרשות מגבלות, בדיקות ולפעמים middleware.",
       "sources": [
-        "doc-agents"
+        "doc-agents",
+        "lab3"
       ]
     },
     {
       "id": "harness-explain",
-      "title": "המשמעות של כלי מסגרת העבודה ב-LangChain",
+      "title": "רמה 4: מסגרת עם תכנון וקבצים",
       "topic": "harness",
       "kind": "explain",
-      "lead": "כיצד כלי מסגרת מגבירים את הגמישות והכוח של המערכת",
+      "lead": "create_deep_agent מוסיף תכנון, קבצים, Skills והאצלה, אבל גם דורש גבולות גישה ותקציב ברורים.",
       "bullets": [
         "create_deep_agent מוסיף תכנון, קבצים, Skills והאצלה לסוכני משנה.",
-        "FilesystemBackend ממפה נתיבים וירטואליים ומונע פריצות אבטחה.",
-        "Skills מאוחסן בתיקיות וההוראות מלאות נטענות רק במידת הצורך."
+        "FilesystemBackend עם virtual_mode ממפה נתיבים וירטואליים לתיקייה וחוסם יציאה ממנה.",
+        "כלים מותאמים שלנו אינם עוברים דרך ה-backend, ולכן עליהם לבדוק נתיבים בעצמם.",
+        "Skill הוא תיקייה עם SKILL.md, ובהתחלה נטענים רק name ו-description עד שהסוכן צריך עוד."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "השקופית מסבירה את יתרונות השימוש בכלי מסגרת ב-LangChain, מציגה את הגמישות והאבטחה שהם מוסיפים בפיתוח מערכות משולבות, ומדגישה את השמירה על נתיבים מאובטחים באמצעות בקרה על גישות בלתי רצויות.",
+      "notes": "זו כבר מסגרת עבודה שלמה לסוכן, לא רק לולאה של מודל וכלים. קל יותר לתת משימה עשירה, אבל צריך לחשוב על גישה לקבצים, עלות, זמן ריצה וגבולות לכלי עזר מותאמים.",
+      "sources": [
+        "lab4",
+        "doc-backends",
+        "doc-skills"
+      ]
+    },
+    {
+      "id": "harness-code",
+      "title": "קוד רמה 4: סוכן שכותב קובץ",
+      "topic": "harness",
+      "kind": "code",
+      "lead": "אותו כלי משתלב עכשיו בסוכן עמוק שמתכנן וכותב מדריך קצר לקובץ.",
+      "bullets": [],
+      "code": {
+        "source": "from deepagents import create_deep_agent\nfrom deepagents.backends import FilesystemBackend\n\nbackend = FilesystemBackend(\n    root_dir=str(workdir), virtual_mode=True)\nguide_agent = create_deep_agent(\n    model=llm,\n    tools=[organelle_lookup],\n    backend=backend,\n    skills=[\"/skills/\"],\n    system_prompt=\"Plan first, then write the guide.\",\n)\ntask = \"Write a short guide about MITO to /guide.md\"\nguide_agent.invoke({\"messages\": [(\"user\", task)]})\nprint((workdir / \"guide.md\").is_file())",
+        "input": "Write a short guide about MITO to /guide.md",
+        "expected_output": "True",
+        "depends_on": [
+          "bb-code"
+        ],
+        "runs_locally": false
+      },
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "כאן רואים את הכוח של backend ו-skills. הסוכן לא רק עונה, אלא גם מייצר קובץ. virtual_mode חשוב כי הוא חוסם יציאה מהתיקייה שהגדרנו לסוכן.",
+      "sources": [
+        "lab4",
+        "doc-backends",
+        "doc-skills"
+      ]
+    },
+    {
+      "id": "harness-result",
+      "title": "פלט רמה 4: נוצר קובץ מדריך",
+      "topic": "harness",
+      "kind": "result",
+      "lead": "ברמה הרביעית אנחנו בודקים לא רק תשובה, אלא גם תוצר עבודה כמו קובץ שנכתב.",
+      "bullets": [],
+      "code": null,
+      "result": {
+        "output": "True",
+        "output_kind": "illustrative",
+        "from_slide": "harness-code",
+        "limitation": "יותר קריאות מודל, זמן ועלות לעומת הרמות הפשוטות יותר.",
+        "use_case": "מתאים למשימה עם כמה שלבים, קבצים וייתכן גם Skills."
+      },
+      "table": null,
+      "diagram": null,
+      "notes": "הפלט כאן מינימלי בכוונה: רק בדיקה שנוצר קובץ. במערכת אמיתית נבדוק גם את תוכנו. הדגישו שהמחיר על נוחות גבוהה הוא יותר זמן, עלות ומורכבות תפעולית.",
       "sources": [
         "lab4",
         "doc-backends"
       ]
     },
     {
-      "id": "harness-code",
-      "title": "דוגמת קוד: שימוש בכלי מסגרת",
-      "topic": "harness",
-      "kind": "code",
-      "lead": "יישום FilesystemBackend ב-LangChain",
-      "bullets": [],
-      "code": {
-        "source": "from langchain.backends import FilesystemBackend\nbackend = FilesystemBackend(root_dir=\"/data\",\n                            virtual_mode=True)\nbackend.map_path('/local/path')",
-        "input": "'/local/path'",
-        "expected_output": "Mapped to /data",
-        "depends_on": [],
-        "runs_locally": false
-      },
-      "result": null,
-      "table": null,
-      "diagram": null,
-      "notes": "בקוד זה מנוצל כלי ה-FilesystemBackend להגדרת מיפוי נתיבים באופן וירטואלי עם יכולת הגנה ובקרה על נתיבי הקבצים המנוהלים על ידי LangChain.",
-      "sources": [
-        "doc-backends"
-      ]
-    },
-    {
-      "id": "harness-result",
-      "title": "תוצאה: פלט ממערכת מסגרת",
-      "topic": "harness",
-      "kind": "result",
-      "lead": "זיהוי האופן בו מסגרת עבודה מחזירה פלט מתאים",
-      "bullets": [],
-      "code": null,
-      "result": {
-        "output": "Mapped to /data",
-        "output_kind": "illustrative",
-        "from_slide": "harness-code",
-        "limitation": "רק נתיבים שהוגדרו מורשים לגשת למערכת.",
-        "use_case": "מתאים למערכות הדורשות בקרה מוגברת על גישת נתונים."
-      },
-      "table": null,
-      "diagram": null,
-      "notes": "התוצאה ממחישה את הפונקציה של מסגרות עבודה ב-LangChain, עם דגש על בעיות אבטחה ופריצות נתיבים, תוך מתן פתרונות מודרניים ומאובטחים לבקרת נתונים.",
-      "sources": [
-        "doc-backends"
-      ]
-    },
-    {
       "id": "comparison-table",
-      "title": "השוואה בין רמות ההפשטה ב-LangChain",
+      "title": "השוואה מרוכזת בין ארבע הרמות",
       "topic": "comparison",
       "kind": "table",
-      "lead": "טבלת השוואה הממחישה את ההבדלים ברמות ההפשטה",
+      "lead": "ההשוואה הנכונה היא לא מי יותר חכם, אלא מה נחסך ומה עדיין נשאר באחריות המפתח.",
       "bullets": [],
       "code": null,
       "result": null,
       "table": {
         "headers": [
           "רמה",
-          "מה מקבלים"
+          "API מרכזי",
+          "מה נחסך",
+          "מה נשאר באחריות המפתח"
         ],
         "rows": [
           [
             "אבני בניין",
-            "כלי בסיס ותהליכים."
+            "ChatOpenAI, @tool",
+            "פורמט הודעות וסכימת כלי",
+            "הפעלת הכלי, לולאה וזיכרון"
           ],
           [
             "תזמור",
-            "ניהול תאים וצמתי נתונים."
+            "StateGraph",
+            "ניהול מצב ומעבר בין שלבים",
+            "תכנון צמתים, ניתוב ועצירה"
           ],
           [
             "סוכן",
-            "ניהול דרך מודלים וכלים."
+            "create_agent",
+            "לולאת מודל וכלים",
+            "בחירת כלים, מגבלות ובדיקת תשובה"
           ],
           [
             "מסגרת עבודה",
-            "תכנון וגמישות בנתיבי עבודה."
+            "create_deep_agent",
+            "תכנון, קבצים, Skills והאצלה",
+            "גבולות גישה, תקציב ובדיקת תוצר"
           ]
         ]
       },
       "diagram": null,
-      "notes": "השוואה זו ממחישה את ההתקדמות מרמה אחת לאחרת ואת מה שמקבלים בכל רמה כדי לעזור בקביעת השימוש הנכון לפי הצרכים במערכת.",
+      "notes": "הטבלה מרכזת את ארבעת העמודים החשובים מהמקור: API, מה נחסך, ומה נשאר. עברו שורה שורה ושאלו את הכיתה איפה הם היו רוצים יותר שליטה, ואיפה יותר נוחות.",
       "sources": [
-        "lab1",
-        "lab2",
-        "lab3",
+        "doc-tools",
+        "doc-graph",
+        "doc-agents",
         "lab4"
       ]
     },
     {
-      "id": "process-explanation",
-      "title": "תיאור תהליך היצירה ב-LangChain",
-      "topic": "process",
+      "id": "comparison-explain",
+      "title": "איך בוחרים רמה בלי להסתבך",
+      "topic": "comparison",
       "kind": "explain",
-      "lead": "תהליך העבודה והתזמור של תכונות LangChain",
+      "lead": "בוחרים את הרמה הפשוטה ביותר שפותרת את הבעיה, כי רמה גבוהה אינה חובה ואינה מבטיחה איכות.",
       "bullets": [
-        "התחלה בהגדרת פונקציות בסיסיות ושילוב כלים.",
-        "התקדמות לתזמור ותפעול באמצעות סוכנים.",
-        "שילוב כלי מסגרת כמערכת שלמה."
+        "לא נכון להתחיל תמיד מסוכן עמוק; לפעמים כלי מקומי או גרף קצר מספיקים.",
+        "בקשת כלי אינה הפעלת כלי, ולכן גם ברמות גבוהות צריך להבין איפה ההפעלה בפועל.",
+        "כאשר השלבים ידועים מראש, גרף מפורש יכול להיות ברור וזול יותר מסוכן.",
+        "כאשר יש קבצים, תכנון או האצלה, מסגרת עבודה מתאימה יותר משיחה פשוטה."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "השקופית מסבירה את צעד אחר צעד בתהליך העבודה עם LangChain, כיצד להתקדם ולשלב את כל אפשרויות המערכת לפילוח היישום בצורה מושלמת וביצועים אופטימליים.",
+      "notes": "זו שקופית ההחלטה המעשית. המטרה היא לא להתפעל מה-API הכי גבוה, אלא לזהות את הדרישה האמיתית של המשימה. תמיד מתחילים מהרמה הנמוכה שעדיין פותרת את הבעיה.",
+      "sources": [
+        "lab1",
+        "doc-graph",
+        "doc-agents",
+        "lab4"
+      ]
+    },
+    {
+      "id": "process-skill",
+      "title": "איך ה-Skill של המטלה מכוון את העבודה",
+      "topic": "process",
+      "kind": "explain",
+      "lead": "המערכת לא בונה שקופית בודדת, אלא מצגת מלאה לפי חוקים מפורשים ב-SKILL.md.",
+      "bullets": [
+        "ה-SKILL של המטלה מגדיר מבנה קבוע של 22 שקופיות, עם נושאים וסוגי שקופיות לפי הסדר.",
+        "הוא מגדיר גבולות צפיפות, כללי קוד, שימוש במקורות והבחנה בין פלט measured לפלט illustrative.",
+        "הסוכן קורא תחילה רק שם ותיאור של Skill, ואת ההוראות המלאות קורא רק כשצריך.",
+        "ה-builder המקורי בנה שקופית אחת בכל פעם, ולכן נוסף build_deck שבונה מצגת אחת ושומר פעם אחת."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "כאן אנחנו מסבירים את המערכת שבנתה את המצגת עצמה. זה חשוב כי הסטודנטים רואים שגם סביבת הפיתוח משתמשת ברעיונות של Skills, בדיקות ותהליך מוגדר היטב.",
+      "sources": [
+        "doc-skills",
+        "slide-kit",
+        "fleet-skill"
+      ]
+    },
+    {
+      "id": "process-diagram",
+      "title": "מהתדריך עד קובץ סופי: תהליך העבודה",
+      "topic": "process",
+      "kind": "diagram",
+      "lead": "הבנייה עוברת בשלבים ברורים, וכל שלב בודק משהו אחר לפני שממשיכים.",
+      "bullets": [
+        "כשל באחד השלבים מחזיר דוח שגיאות לסוכן, עד שני סבבי תיקון.",
+        "בסוף המערכת פותחת מחדש את הקובץ וגם מייצאת PDF כדי לאמת את הבנייה."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": {
+        "nodes": [
+          "brief\nמטרות ותרחיש",
+          "outline\nsave_slides לפי סדר",
+          "validate\nבדיקות spec",
+          "build_deck\nשמירה ופתיחה מחדש",
+          "pdf\nייצוא ואימות"
+        ],
+        "caption": "התהליך עובר מכתיבת outline לבנייה ואימות של הקובץ."
+      },
+      "notes": "עברו על שלבי העבודה כמו על pipeline. שימו לב שה-outline נכתב בהדרגה, אחר כך נבדק, ורק אחר כך נבנית המצגת. כך אפשר לתפוס בעיות מוקדם ולא אחרי יצירת הקובץ.",
       "sources": [
         "slide-kit"
       ]
     },
     {
-      "id": "process-skill",
-      "title": "הסבר על שימוש בכישורים (Skills)",
+      "id": "process-checks",
+      "title": "אילו בדיקות המערכת מריצה",
       "topic": "process",
       "kind": "explain",
-      "lead": "יישום כישורים ב-LangChain לצורכי אוטומציה ותחלופה",
+      "lead": "הבדיקות לא בודקות רק JSON תקין, אלא גם מקורות, imports, הרצות מקומיות ואיכות הקובץ שנוצר.",
       "bullets": [
-        "Skills מאפשרים יצירת אוטומציה בתהליך העבודה תוך שימוש בתסריטים.",
-        "שילוב כישורים בתהליך מקדם יעילות וגמישות בפרויקט.",
-        "מאפשרים הרחבת פונקציונליות באופן מהיר ועדכני."
+        "בדיקות ה-spec דורשות 20 עד 24 שקופיות, ארבע רמות, תחביר נכון ומקורות תקינים.",
+        "המערכת בודקת ש-import בקוד אכן קיים בספרייה ושדוגמאות רמות 1 ו-2 רצות בפועל.",
+        "אחרי הבנייה בודקים פתיחה מחדש, כותרות והערות, גבולות, חפיפות וכיווניות RTL ו-LTR.",
+        "כאשר יש פלט measured, חייבים להעתיק לשקופית את המחרוזת המדויקת שנמדדה בהרצה."
       ],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "השקופית מדגימה את הכוח של שימוש בכישורים בתהליך העבודה ב-LangChain, ומסבירה איך הם תורמים לאוטומציה וגמישות בפיתוח תהליכים במהירות וביעילות.",
+      "notes": "זו שקופית על משמעת הנדסית. מצגת טובה כאן היא תוצר שנבדק כמו קוד. הדגישו במיוחד את ההבדל בין measured, שמגובה בהרצה, לבין illustrative, שהוא רק המחשה סבירה.",
       "sources": [
-        "doc-skills"
+        "slide-kit"
       ]
     },
     {
-      "id": "sources",
+      "id": "closing-summary",
+      "title": "סיכום: אותה משימה, ארבע דרכי בנייה",
+      "topic": "closing",
+      "kind": "explain",
+      "lead": "ההבדל המרכזי בין הרמות הוא מי מנהל את הזרימה, הזיכרון והכלים, ולא מהו תוכן הידע על האברון.",
+      "bullets": [
+        "באבני בניין אנחנו מפעילים הכול בעצמנו, ולכן מקבלים שליטה מלאה במחיר קוד מפורש.",
+        "בתזמור אנחנו מעבירים את הזרימה לגרף, אבל עדיין מתכננים ידנית את הצמתים והעצירה.",
+        "בסוכן אנחנו מקבלים לולאה מוכנה, אבל עדיין חייבים מגבלות, כלים טובים ובדיקת תשובה.",
+        "במסגרת עבודה אנחנו מרוויחים תכנון וקבצים, אבל משלמים בזמן, בעלות ובצורך בגבולות חזקים."
+      ],
+      "code": null,
+      "result": null,
+      "table": null,
+      "diagram": null,
+      "notes": "סיימו בחזרה על אותו תרחיש כדי לקשור הכול. הידע על MITO לא השתנה. מה שהשתנה הוא חלוקת האחריות בין הקוד שלנו לבין המסגרת שבה אנחנו משתמשים.",
+      "sources": [
+        "lab1",
+        "doc-graph",
+        "doc-agents",
+        "lab4"
+      ]
+    },
+    {
+      "id": "closing-sources",
       "title": "מקורות",
       "topic": "closing",
       "kind": "sources",
-      "lead": "כל המקורות נבדקו לפני הבנייה והם מדויקים לאימות התוכן במצגת זו.",
+      "lead": "כל הטענות והדוגמאות במצגת נלקחו רק מן המקורות שנבדקו מראש.",
       "bullets": [],
       "code": null,
       "result": null,
       "table": null,
       "diagram": null,
-      "notes": "בהקפדה על כללי אימות המקורות, השקופית מבטיחה כי המידע המוצג במצגת הוא אמין ומבוסס על מקורות מדויקים, מה שמחזק את אמינות המצגת ואת הידע המועבר בה.",
+      "notes": "הזכירו שהמצגת לא נשענה על ידע חיצוני מעבר לקבצים שנקראו. זה חלק חשוב מהאמינות של החומר, וגם מהבדיקות שהמערכת מבצעת לפני הבנייה הסופית.",
       "sources": [
         "lab1",
         "lab2",
@@ -428,29 +548,6 @@
         "doc-agents",
         "doc-skills",
         "doc-backends"
-      ]
-    },
-    {
-      "id": "closing-summary",
-      "title": "סיכום וסגירת מצגת",
-      "topic": "closing",
-      "kind": "explain",
-      "lead": "חזרה על נקודות מרכזיות שהוצגו במצגת וסיכום המידע",
-      "bullets": [
-        "הבנת רמות ההפשטה ב-LangChain מ-Building Blocks עד Frameworks.",
-        "יישום הרמות לשיפור תהליכים וייעול עבודה.",
-        "השתמשות במקורות להגברת הדיוק והאמינות בהצגת המידע."
-      ],
-      "code": null,
-      "result": null,
-      "table": null,
-      "diagram": null,
-      "notes": "סיכום המצגת מבטיח הבנה עמוקה של כל אחד מרמות ההפשטה והיכולת ליישם את המידע בעבודות עתידיות, תוך התמודדות עם אתגרי הפרויקט בצורה טובה יותר.",
-      "sources": [
-        "lab1",
-        "lab2",
-        "lab3",
-        "lab4"
       ]
     }
   ]

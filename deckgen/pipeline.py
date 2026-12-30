@@ -17,15 +17,19 @@ from langchain_core.callbacks import BaseCallbackHandler
 from . import paths
 from .checks import LIMITS, check_outline, check_pptx, parse_outline, run_local_examples
 from .export import check_pdf, export_pdf
-from .tools import load_sources, make_tools
+from .tools import load_sources, make_tools, scenario_tool
 
 MAX_REPAIR_ROUNDS = 2            # אחרי הבנייה הראשונה
-MAX_MODEL_CALLS_PER_ROUND = 30   # לכל סבב, כולל הראשון
+MAX_MODEL_CALLS_PER_ROUND = 45   # לכל סבב, כולל הראשון
 MAX_SECONDS = 1500               # לא מתחילים סבב חדש אחרי הזמן הזה
 SECRET = re.compile(r"(sk-[A-Za-z0-9_\-]{8,}|lsv2_[A-Za-z0-9_]+|Bearer\s+\S+)")
 
 SYSTEM = """You build one Hebrew teaching deck by following the four-levels-he-deck skill.
-Always read the full skill file first, then the brief and the sources, then work in order.
+Your first call must be read_file on /skills/four-levels-he-deck/SKILL.md. Then read /brief.json, /sources.json,
+/sources_text/facts.md and the skill references. Only then write slides, in order, with save_slides.
+Do not call build_deck before validate_outline returned valid true. Do not stop before build_deck returned ok.
+Change slides only with save_slides. Never use edit_file or write_file on outline.json.
+Copy imports and call shapes from api-reference.md and adapt the names to the brief. Never invent an API.
 Write the slide content yourself from the brief. Never report success unless build_deck returned status ok."""
 
 
@@ -102,7 +106,7 @@ def _verify(run_dir: Path, name: str) -> tuple[list[dict], int]:
     outline, errors = parse_outline(data)
     if not outline:
         return errors, 0
-    errors = check_outline(outline, load_sources()) + run_local_examples(outline)[1]
+    errors = check_outline(outline, load_sources(), scenario_tool()) + run_local_examples(outline)[1]
     pptx = run_dir / f"{name}.pptx"
     errors += check_pptx(pptx, outline)
     built = run_dir / f"{name}.spec.json"

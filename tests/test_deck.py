@@ -21,7 +21,9 @@ def ref():
 def ws(tmp_path, monkeypatch):
     import shutil
     shutil.copy(paths.WORKSPACE / "sources.json", tmp_path)
-    shutil.copy(paths.WORKSPACE / "brief.json", tmp_path)
+    brief = json.loads((paths.WORKSPACE / "brief.json").read_text(encoding="utf-8"))
+    brief["scenario"]["names"]["tool"] = "course_lookup"          # התרחיש של outline הייחוס
+    (tmp_path / "brief.json").write_text(json.dumps(brief, ensure_ascii=False), encoding="utf-8")
     shutil.copytree(paths.WORKSPACE / "skills", tmp_path / "skills")
     monkeypatch.setattr(paths, "WORKSPACE", tmp_path)
     monkeypatch.setattr(paths, "ROOT", tmp_path)
